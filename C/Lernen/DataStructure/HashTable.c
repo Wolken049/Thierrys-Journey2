@@ -12,7 +12,7 @@ void Initialise() {
 	int i;
 	Record Empty;
 	Empty.Key = -1;
-	Empty.Name[0] = '\0';
+	Empty.Name = NULL;
 	for (i = 0; i < 20; i++) {
 		Names[i] = Empty;
 	}
