@@ -33,11 +33,21 @@ int main() {
 	int i;
 	Initialise();
 	Record Josh;
+	Record Derek;
+	Record Tim;
 
-	Josh.Key = 11;
+	Josh.Key = 111;
 	Josh.Name = "Josh";
 
+	Derek.Key = 230;
+	Derek.Name = "Derek";
+
+	Tim.Key = 510;
+	Tim.Name = "Tim";
+
 	Add(Josh);
+	Add(Derek);
+	Add(Tim);
 
 	for (i = 0; i < 20; i++) {
 		printf("%d %s\n", Names[i].Key, Names[i].Name);
