@@ -6,13 +6,22 @@ typedef struct Record {
 	char *Name;
 } Record;
 
+typedef struct Extra {
+	Record Entity;
+	int Position;
+} Extra;
+
 Record Names[20];
+
+void Set_Empty(Record *r) {
+	r->Key = -1;
+	r->Name = NULL;
+}
 
 void Initialise() {
 	int i;
 	Record Empty;
-	Empty.Key = -1;
-	Empty.Name = NULL;
+	Set_Empty(&Empty);
 	for (i = 0; i < 20; i++) {
 		Names[i] = Empty;
 	}
@@ -26,11 +35,61 @@ void Add(Record NewRec) {
 	int HashVal;
 	HashVal = Hash(NewRec.Key);
 
-	Names[HashVal] = NewRec;	
+	Names[HashVal] = NewRec;
+}
+
+int Remove(int Key){
+	int HashVal;
+	Record Empty;
+	Set_Empty(&Empty);
+	HashVal = Hash(Key);
+	if (Names[HashVal].Key != -1) {
+		Names[HashVal] = Empty;
+		return 1;
+	} else {
+		return -1;
+	}
+}
+
+void Update(int Target, int Change) {
+	int HashVal = Hash(Target);
+	Record Switch = Names[HashVal];
+	Switch.Key = Change;
+
+	HashVal = Hash(Change);
+
+	printf("Test: %d\n", HashVal);
+
+	Remove(Target);
+	Add(Switch);
+	printf("Updated\n");
+}
+
+void Clear() {
+	int i;
+	Record Empty;
+	Set_Empty(&Empty);
+
+	for (i = 0; i < 20; i++) {
+		if (Names[i].Key != Empty.Key) {
+			Names[i] = Empty;
+		}
+	}
+	printf("Cleared\n");
+}
+
+char * get(int Key) {
+	int HashVal = Hash(Key);
+	if (Names[HashVal].Key == -1) {
+		return NULL;
+	} else {
+		return Names[HashVal].Name;
+	}
 }
 
 int main() {
 	int i;
+	Record Found;
 	Initialise();
 	Record Josh;
 	Record Derek;
@@ -42,13 +101,41 @@ int main() {
 	Derek.Key = 230;
 	Derek.Name = "Derek";
 
-	Tim.Key = 510;
+	Tim.Key = 500;
 	Tim.Name = "Tim";
 
 	Add(Josh);
 	Add(Derek);
 	Add(Tim);
 
+	printf("Before: \n");
+	for (i = 0; i < 20; i++) {
+		printf("%d %s\n", Names[i].Key, Names[i].Name);
+	}
+
+	Update(111, 113);
+
+	printf("After: \n");
+	for (i = 0; i < 20; i++) {
+		printf("%d %s\n", Names[i].Key, Names[i].Name);
+	}
+
+	char *Find1 = get(113);
+	char *Find2 = get(111);
+
+	if (Find1 == NULL) {
+		printf("No one with your ID is stored\n");
+	} else {
+		printf("%s\n", Find1);
+	}
+
+	if (Find2 == NULL) {
+		printf("No one with your ID is stored\n");
+	} else {
+		printf("%s\n", Find2);
+	}
+
+	Clear();
 	for (i = 0; i < 20; i++) {
 		printf("%d %s\n", Names[i].Key, Names[i].Name);
 	}
