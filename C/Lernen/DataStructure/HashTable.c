@@ -12,6 +12,7 @@ typedef struct Extra {
 } Extra;
 
 Record Names[20];
+Record Stored[20];
 
 void Set_Empty(Record *r) {
 	r->Key = -1;
@@ -24,6 +25,7 @@ void Initialise() {
 	Set_Empty(&Empty);
 	for (i = 0; i < 20; i++) {
 		Names[i] = Empty;
+		Stored[i] = Empty;
 	}
 }
 
@@ -32,7 +34,16 @@ int Hash(int Key) {
 }
 
 void Add(Record NewRec) {
+	int i;
 	int HashVal;
+	Record Empty;
+	Set_Empty(&Empty);
+	for (i = 0; i < 20; i++) {
+		if (Stored[i].Name == NULL) {
+			Stored[i] = NewRec;
+			break;
+		}
+	}
 	HashVal = Hash(NewRec.Key);
 
 	Names[HashVal] = NewRec;
@@ -74,16 +85,36 @@ void Clear() {
 		if (Names[i].Key != Empty.Key) {
 			Names[i] = Empty;
 		}
+		Stored[i] = Empty;
 	}
 	printf("Cleared\n");
 }
 
-char * get(int Key) {
+char * get_wKey(int Key) {
 	int HashVal = Hash(Key);
 	if (Names[HashVal].Key == -1) {
 		return NULL;
 	} else {
 		return Names[HashVal].Name;
+	}
+}
+
+int get_wName(char * Target) {
+	int i;
+	int HashVal = -1;
+	for (i = 0; i < 20; i++) {
+		if (Stored[i].Name == Target) {
+			HashVal = Hash(Stored[i].Key);
+			break;
+		} else if (Stored[i].Name == NULL) {
+			break;
+		}
+	}
+
+	if (HashVal == -1) {
+		return -1;
+	} else {
+		return HashVal;
 	}
 }
 
@@ -120,8 +151,8 @@ int main() {
 		printf("%d %s\n", Names[i].Key, Names[i].Name);
 	}
 
-	char *Find1 = get(113);
-	char *Find2 = get(111);
+	char *Find1 = get_wKey(113);
+	char *Find2 = get_wKey(111);
 
 	if (Find1 == NULL) {
 		printf("No one with your ID is stored\n");
@@ -133,6 +164,14 @@ int main() {
 		printf("No one with your ID is stored\n");
 	} else {
 		printf("%s\n", Find2);
+	}
+
+	printf("Those stored: \n");
+	for (i = 0; i < 20; i++) {
+		if (Stored[i].Name == NULL) {
+			break;
+		}
+		printf("%d %s\n", Stored[i].Key, Stored[i].Name);
 	}
 
 	Clear();
