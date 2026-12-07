@@ -14,11 +14,14 @@ int Push(int Element) {
     if (newNode == NULL) {
         return 0;
     }
-
-    newNode->Element = Element;
-    newNode->Next = Top;
-    Top = newNode;
-    Number += 1;
+    if (Number == 20){
+        return 0;
+    } else {
+        newNode->Element = Element;
+        newNode->Next = Top;
+        Top = newNode;
+        Number += 1;
+    }
 
     return 1;
 }
