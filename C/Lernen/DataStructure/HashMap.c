@@ -48,11 +48,35 @@ void Add(Record NewRec) {
     for (i = 0; i < 100; i++) {
         if (Store[i].Name == NULL) {
             Store[i] = NewRec;
+            break;
         }
     }
 
     Names[Row][Col] = NewRec;
 
+}
+
+void Remove_Id(int Key) {
+	int HashVal = InitialHash(Key);
+	int Row = set_row(Hashval);
+	int Col = HashColumn(Hashval);
+	Record Empty;
+	Set_empty(Empty);
+	if (Names[Row][Col].Key != -1) {
+		Names[Row][Col] = Empty;
+	} 
+}
+
+void Remove_Name(char *Name) {
+	int i;
+	for (i = 0; i < 100; i++) {
+		if (Stored[i].Name = Name) {
+			Key = Stored[i].Key;
+			break;
+		}
+	}
+
+	Remove_Id(Key);
 }
 
 int main() {
