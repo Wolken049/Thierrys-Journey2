@@ -1,9 +1,7 @@
-SHOW DATABASES;
+ \l
 
-USE new_db;
+ \c test
 
-SHOW TABLES;
+ \dt
 
-DESCRIBE users;
-
-SHOW CREATE TABLE users;
+ \d person
