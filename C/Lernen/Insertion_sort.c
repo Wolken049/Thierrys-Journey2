@@ -22,9 +22,15 @@ int main() {
     }
     // Print sorted array
     printf("Sorted array:\n");
+    printf("[");
     for (i = 0; i < length; i++) {
-        printf("%d ", myNumbers[i]);
+        if (i == length - 1) {
+            printf("%d", myNumbers[i]);
+        } else {
+        printf("%d, ", myNumbers[i]);
+        }
     }
+    printf("]");
     printf("\n");
 
     return 0;

@@ -2,7 +2,7 @@ from OrderTree import *
 
 class TreeNode:
     def __init__(self, data):
-        self.data = data
+        self.item = data
         self.left = None
         self.right = None
 
@@ -17,7 +17,7 @@ class BinaryTree:
             self._insert_recursive(self.root, data)
             
     def _insert_recursive(self, node, data):
-        if data < node.data:
+        if data < node.item:
             if node.left is None:
                 node.left = TreeNode(data)
             else:

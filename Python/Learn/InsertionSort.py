@@ -9,4 +9,5 @@ for i in range(1,n):
             insert_index = j
     myList.insert(insert_index, current_value)
 
-print (myList)
+print("Sorted array:")
+print(myList)

@@ -18,7 +18,7 @@ void Insert_sort(int Arr[], int Size) {
 
 int main(void) {
     int Arr[] = {8, 6, 4, 3, 5, 1, 2, 0, 9, 7};
-    const int Size = sizeof(Arr) / sizeof(Arr[0]) - 1;
+    const int Size = sizeof(Arr) / sizeof(Arr[0]);
     int i;
 
     Insert_sort(Arr, Size);
@@ -30,5 +30,7 @@ int main(void) {
             printf("%d", Arr[i]);
         }
     }
+
+    return 0;
 
 }

@@ -1,0 +1,9 @@
+\c test
+
+CREATE TABLE IF NOT EXISTS person (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    fname VARCHAR(100) NOT NULL,
+    sname VARCHAR(100) NOT NULL,
+    sex TEXT NOT NULL CHECK (sex IN ('Male', 'Female')),
+    age INT NOT NULL
+);

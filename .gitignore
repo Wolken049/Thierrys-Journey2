@@ -7,3 +7,12 @@ Python/Functions/__pycache__/
 Python/Functions/Calculator/__pycache__/
 Python/Functions/Calculator/Fun/__pycache__/
 .directory
+tempCodeRunner
+C/Revision/
+
+*.o
+*.obj
+*.exe
+.pyc
+*.py[cod]
+*$oy.class
